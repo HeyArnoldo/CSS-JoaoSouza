@@ -1,12 +1,364 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sem 2 Practica de Aula :3 | Sidebar</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnalyticsPro — Panel de administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    :v
+
+<!-- ============================================================
+     SPRITE DE ICONOS (SVG). Se referencian con <use href="#id">
+     ============================================================ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20a7 7 0 0 1 14 0v1H2v-1Zm15.5-6A5.5 5.5 0 0 1 23 19.5V21h-5v-1a8.9 8.9 0 0 0-1.4-4.8c.3-.1.6-.2.9-.2Z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M9 4a2 2 0 0 0-2 2v1H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3V6a2 2 0 0 0-2-2H9Zm0 2h6v1H9V6Z"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.4h8V18H8v-1.6Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 3.5c0 .5 0 1-.1 1.4l2 1.6-2 3.4-2.4-1a7.7 7.7 0 0 1-2.4 1.4L15.7 22h-3.9l-.4-2.6A7.7 7.7 0 0 1 9 18l-2.4 1-2-3.4 2-1.6a8.6 8.6 0 0 1 0-2.8l-2-1.6 2-3.4L9 7.2a7.7 7.7 0 0 1 2.4-1.4L11.8 3h3.9l.4 2.6c.9.3 1.7.8 2.4 1.4l2.4-1 2 3.4-2 1.6c.1.4.1.9.1 1.4Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm.1 15.6a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm1.7-5.6c-.7.5-.9.8-.9 1.4v.3h-1.8v-.4c0-1.2.4-1.9 1.4-2.5.7-.5.9-.8.9-1.3 0-.6-.5-1-1.2-1-.8 0-1.3.4-1.4 1.2H8.9c.1-1.7 1.4-2.8 3.3-2.8 1.9 0 3.1 1 3.1 2.5 0 1-.4 1.7-1.5 2.6Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h12v2H3v-2Zm0 5h18v2H3v-2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v3.5L4 15v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6Zm0 20a2.6 2.6 0 0 0 2.6-2.6H9.4A2.6 2.6 0 0 0 12 22Z"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M15.4 4.6 7 13l8.4 8.4 1.4-1.4L9.8 13l7-7-1.4-1.4Z"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M8.6 4.6 7.2 6l7 7-7 7 1.4 1.4L17 13 8.6 4.6Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5 4 15h16L12 5Z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9Z"/></symbol>
+</svg>
+
+<!-- NIVEL 1 de anidamiento flex: contenedor raíz de la aplicación -->
+<div class="app" id="app">
+
+  <!-- ==========================================================
+       SIDEBAR (columna flex)
+       ========================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <!-- NIVEL 2: la barra es a su vez un contenedor flex en columna -->
+    <div class="sidebar__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16-8-5-8 5Z"/></svg>
+      </span>
+      <span class="brand__name truncate">AnalyticsPro</span>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Navegación principal">
+      <!-- NIVEL 3: cada enlace es un contenedor flex (icono + texto) -->
+      <a class="nav__item is-active" href="#"><svg class="ico"><use href="#i-home"/></svg><span class="truncate">Resumen</span></a>
+      <a class="nav__item" href="#"><svg class="ico"><use href="#i-users"/></svg><span class="truncate">Usuarios</span></a>
+      <a class="nav__item" href="#"><svg class="ico"><use href="#i-briefcase"/></svg><span class="truncate">Proyectos</span></a>
+      <a class="nav__item" href="#"><svg class="ico"><use href="#i-report"/></svg><span class="truncate">Reportes</span></a>
+      <a class="nav__item" href="#"><svg class="ico"><use href="#i-gear"/></svg><span class="truncate">Configuración</span></a>
+      <a class="nav__item" href="#"><svg class="ico"><use href="#i-help"/></svg><span class="truncate">Ayuda</span></a>
+    </nav>
+
+    <div class="sidebar__user">
+      <span class="avatar avatar--lg" aria-hidden="true">ML</span>
+      <!-- NIVEL 4: bloque de texto flexible que debe truncar -->
+      <span class="user__meta">
+        <strong class="truncate">María López</strong>
+        <small class="truncate">Administrador</small>
+      </span>
+    </div>
+  </aside>
+
+  <!-- Capa oscura para cerrar el sidebar en móvil -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ==========================================================
+       ÁREA PRINCIPAL (columna flex que ocupa el resto)
+       ========================================================== -->
+  <div class="main">
+
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+      <h1 class="topbar__title truncate">Resumen</h1>
+
+      <label class="search">
+        <svg class="ico ico--muted"><use href="#i-search"/></svg>
+        <input type="search" placeholder="Buscar..." aria-label="Buscar">
+        <svg class="ico ico--muted search__go"><use href="#i-search"/></svg>
+      </label>
+
+      <button class="icon-btn icon-btn--badge" aria-label="Notificaciones: 3 sin leer">
+        <svg class="ico"><use href="#i-bell"/></svg>
+        <span class="badge">3</span>
+      </button>
+      <span class="avatar" aria-hidden="true">DR</span>
+    </header>
+
+    <!-- Zona desplazable -->
+    <main class="content">
+
+      <!-- ------- FILA 1: KPIs (flex-wrap + align-content) ------- -->
+      <section class="kpis" aria-label="Métricas principales">
+        <article class="card kpi kpi--1">
+          <span class="kpi__icon"><svg class="ico"><use href="#i-users"/></svg></span>
+          <div class="kpi__body">
+            <p class="kpi__label truncate">Usuarios Activos</p>
+            <p class="kpi__value truncate">12,458</p>
+            <p class="kpi__delta"><svg class="ico ico--xs"><use href="#i-up"/></svg>12.5%<span>vs. ayer</span></p>
+          </div>
+        </article>
+        <article class="card kpi kpi--2">
+          <span class="kpi__icon"><svg class="ico"><use href="#i-report"/></svg></span>
+          <div class="kpi__body">
+            <p class="kpi__label truncate">Sesiones</p>
+            <p class="kpi__value truncate">34,892</p>
+            <p class="kpi__delta"><svg class="ico ico--xs"><use href="#i-up"/></svg>8.2%<span>vs. ayer</span></p>
+          </div>
+        </article>
+        <article class="card kpi kpi--3">
+          <span class="kpi__icon"><svg class="ico"><use href="#i-briefcase"/></svg></span>
+          <div class="kpi__body">
+            <p class="kpi__label truncate">Conversiones</p>
+            <p class="kpi__value truncate">2,951</p>
+            <p class="kpi__delta"><svg class="ico ico--xs"><use href="#i-up"/></svg>15.7%<span>vs. ayer</span></p>
+          </div>
+        </article>
+        <article class="card kpi kpi--4">
+          <span class="kpi__icon">S/</span>
+          <div class="kpi__body">
+            <p class="kpi__label truncate">Ingresos</p>
+            <p class="kpi__value truncate">$45,231</p>
+            <p class="kpi__delta"><svg class="ico ico--xs"><use href="#i-up"/></svg>9.8%<span>vs. ayer</span></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ------- FILA 2: gráfico + ranking ------- -->
+      <section class="row row--charts">
+        <article class="card chart-card">
+          <header class="card__head">
+            <h2 class="card__title truncate">Resumen de actividad</h2>
+            <ul class="legend">
+              <li><i class="dot dot--sesiones"></i>Sesiones</li>
+              <li><i class="dot dot--usuarios"></i>Usuarios</li>
+            </ul>
+          </header>
+
+          <!-- NIVEL 3: plot (fila) → columna de ejes Y + área del gráfico -->
+          <div class="plot">
+            <ul class="plot__yaxis" aria-hidden="true">
+              <li>6k</li><li>4k</li><li>2k</li><li>0</li>
+            </ul>
+            <div class="plot__area">
+              <svg class="plot__svg" id="chart" viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label="Gráfico de líneas de sesiones y usuarios por día"></svg>
+              <ul class="plot__xaxis">
+                <li>Lun</li><li>Mar</li><li>Mié</li><li>Jue</li><li>Vie</li><li>Sáb</li><li>Dom</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rank-card">
+          <header class="card__head">
+            <h2 class="card__title truncate">Top proyectos</h2>
+            <a class="link" href="#">Ver todos</a>
+          </header>
+          <ul class="rank">
+            <li class="rank__item">
+              <div class="rank__row"><span class="truncate">Plataforma Web 2.0</span><b>25%</b></div>
+              <span class="bar"><i style="--w:100%"></i></span>
+            </li>
+            <li class="rank__item">
+              <div class="rank__row"><span class="truncate">App Móvil</span><b>18%</b></div>
+              <span class="bar"><i style="--w:72%"></i></span>
+            </li>
+            <li class="rank__item">
+              <div class="rank__row"><span class="truncate">Campaña Q2</span><b>15%</b></div>
+              <span class="bar"><i style="--w:60%"></i></span>
+            </li>
+            <li class="rank__item">
+              <div class="rank__row"><span class="truncate">Rediseño Dashboard</span><b>12%</b></div>
+              <span class="bar"><i style="--w:48%"></i></span>
+            </li>
+            <li class="rank__item">
+              <div class="rank__row"><span class="truncate">Integración API</span><b>8%</b></div>
+              <span class="bar"><i style="--w:32%"></i></span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ------- FILA 3: proyectos recientes + actividad + ayuda ------- -->
+      <section class="row row--lower">
+
+        <article class="card projects-card">
+          <header class="card__head">
+            <h2 class="card__title truncate">Proyectos recientes</h2>
+            <a class="link" href="#">Ver todos</a>
+          </header>
+
+          <!-- EDGE CASE 3: carrusel con scroll snap -->
+          <div class="carousel">
+            <button class="nav-arrow" data-scroll="prev" data-target="projectsTrack" aria-label="Anterior">
+              <svg class="ico"><use href="#i-arrow-l"/></svg>
+            </button>
+
+            <ul class="track" id="projectsTrack" tabindex="0">
+              <li class="mini">
+                <span class="mini__thumb mini__thumb--a">🚀</span>
+                <p class="mini__name truncate">Plataforma Web 2.0</p>
+                <p class="mini__meta truncate">Actualizado 2h atrás</p>
+                <span class="chip chip--ok">Activo</span>
+              </li>
+              <li class="mini">
+                <span class="mini__thumb mini__thumb--b">📱</span>
+                <p class="mini__name truncate">App Móvil</p>
+                <p class="mini__meta truncate">Actualizado 5h atrás</p>
+                <span class="chip chip--ok">Activo</span>
+              </li>
+              <li class="mini">
+                <span class="mini__thumb mini__thumb--c">📦</span>
+                <p class="mini__name truncate">Campaña Q2</p>
+                <p class="mini__meta truncate">Actualizado 1d atrás</p>
+                <span class="chip chip--warn">Pausado</span>
+              </li>
+              <li class="mini">
+                <span class="mini__thumb mini__thumb--d">📸</span>
+                <p class="mini__name truncate">Rediseño Dashboard</p>
+                <p class="mini__meta truncate">Actualizado 2d atrás</p>
+                <span class="chip chip--ok">Activo</span>
+              </li>
+              <li class="mini">
+                <span class="mini__thumb mini__thumb--e">🔌</span>
+                <p class="mini__name truncate">Integración API de facturación</p>
+                <p class="mini__meta truncate">Actualizado 3d atrás</p>
+                <span class="chip chip--ok">Activo</span>
+              </li>
+            </ul>
+
+            <button class="nav-arrow" data-scroll="next" data-target="projectsTrack" aria-label="Siguiente">
+              <svg class="ico"><use href="#i-arrow-r"/></svg>
+            </button>
+          </div>
+
+          <ul class="dots" data-dots-for="projectsTrack" aria-hidden="true"></ul>
+        </article>
+
+        <article class="card activity-card">
+          <header class="card__head">
+            <h2 class="card__title truncate">Actividad reciente</h2>
+          </header>
+
+          <!-- Tabla construida con flexbox, no con <table> -->
+          <div class="table" role="table" aria-label="Actividad reciente">
+            <div class="table__row table__row--head" role="row">
+              <span class="cell cell--user"   role="columnheader">Usuario</span>
+              <span class="cell cell--action" role="columnheader">Acción</span>
+              <span class="cell cell--proj"   role="columnheader">Proyecto</span>
+              <span class="cell cell--date"   role="columnheader">Fecha</span>
+            </div>
+            <div class="table__row" role="row">
+              <span class="cell cell--user truncate"   role="cell">Ana Torres</span>
+              <span class="cell cell--action truncate" role="cell">Creó un reporte</span>
+              <span class="cell cell--proj truncate"   role="cell"><a class="link" href="#">Plataforma Web 2.0</a></span>
+              <span class="cell cell--date truncate"   role="cell">Hoy, 10:45</span>
+            </div>
+            <div class="table__row" role="row">
+              <span class="cell cell--user truncate"   role="cell">Juan Pérez</span>
+              <span class="cell cell--action truncate" role="cell">Actualizó proyecto</span>
+              <span class="cell cell--proj truncate"   role="cell"><a class="link" href="#">App Móvil</a></span>
+              <span class="cell cell--date truncate"   role="cell">Hoy, 09:32</span>
+            </div>
+            <div class="table__row" role="row">
+              <span class="cell cell--user truncate"   role="cell">María López</span>
+              <span class="cell cell--action truncate" role="cell">Eliminó usuario</span>
+              <span class="cell cell--proj truncate"   role="cell"><a class="link" href="#">Integración API</a></span>
+              <span class="cell cell--date truncate"   role="cell">Ayer, 18:21</span>
+            </div>
+            <div class="table__row" role="row">
+              <span class="cell cell--user truncate"   role="cell">Carlos Ruiz</span>
+              <span class="cell cell--action truncate" role="cell">Exportó datos</span>
+              <span class="cell cell--proj truncate"   role="cell"><a class="link" href="#">Campaña Q2</a></span>
+              <span class="cell cell--date truncate"   role="cell">Ayer, 16:05</span>
+            </div>
+            <div class="table__row" role="row">
+              <span class="cell cell--user truncate"   role="cell">Lucía Gómez</span>
+              <span class="cell cell--action truncate" role="cell">Creó proyecto</span>
+              <span class="cell cell--proj truncate"   role="cell"><a class="link" href="#">Rediseño Dashboard</a></span>
+              <span class="cell cell--date truncate"   role="cell">Ayer, 11:47</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- EDGE CASE 2: centrado perfecto en un contenedor de alto variable -->
+        <article class="card help-card">
+          <h2 class="card__title truncate">¿Necesitas ayuda?</h2>
+          <div class="help__center">
+            <span class="help__art">
+              <svg class="ico"><use href="#i-headset"/></svg>
+              <i class="help__bubble">•••</i>
+            </span>
+            <p class="help__text">Nuestro equipo está listo para ayudarte.</p>
+            <a class="btn" href="#">Contactar soporte</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ------- FILA 4: galería con scroll snap ------- -->
+      <section class="card gallery-card">
+        <header class="card__head">
+          <h2 class="card__title truncate">Productos destacados</h2>
+          <a class="link" href="#">Ver catálogo</a>
+        </header>
+
+        <div class="carousel carousel--wide">
+          <button class="nav-arrow nav-arrow--float" data-scroll="prev" data-target="productsTrack" aria-label="Anterior">
+            <svg class="ico"><use href="#i-arrow-l"/></svg>
+          </button>
+
+          <ul class="track track--products" id="productsTrack" tabindex="0">
+            <li class="product">
+              <span class="product__thumb product__thumb--a">💻</span>
+              <p class="product__name truncate">Laptop profesional</p>
+              <p class="product__price">S/ 4,299</p>
+            </li>
+            <li class="product">
+              <span class="product__thumb product__thumb--b">🖥️</span>
+              <p class="product__name truncate">Monitor UltraWide</p>
+              <p class="product__price">S/ 1,899</p>
+            </li>
+            <li class="product">
+              <span class="product__thumb product__thumb--c">🔲</span>
+              <p class="product__name truncate">Docking Station USB-C</p>
+              <p class="product__price">S/ 699</p>
+            </li>
+            <li class="product">
+              <span class="product__thumb product__thumb--d">⌨️</span>
+              <p class="product__name truncate">Teclado mecánico</p>
+              <p class="product__price">S/ 449</p>
+            </li>
+            <li class="product">
+              <span class="product__thumb product__thumb--e">🖱️</span>
+              <p class="product__name truncate">Mouse ergonómico</p>
+              <p class="product__price">S/ 279</p>
+            </li>
+            <li class="product">
+              <span class="product__thumb product__thumb--f">🎧</span>
+              <p class="product__name truncate">Audífonos con cancelación de ruido activa</p>
+              <p class="product__price">S/ 899</p>
+            </li>
+          </ul>
+
+          <button class="nav-arrow nav-arrow--float" data-scroll="next" data-target="productsTrack" aria-label="Siguiente">
+            <svg class="ico"><use href="#i-arrow-r"/></svg>
+          </button>
+        </div>
+
+        <div class="progress"><i id="galleryProgress"></i></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
