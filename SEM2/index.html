@@ -11,50 +11,75 @@
 </head>
 <body>
 
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20a7 7 0 0 1 14 0v1H2v-1Zm15.5-6A5.5 5.5 0 0 1 23 19.5V21h-5v-1a8.9 8.9 0 0 0-1.4-4.8c.3-.1.6-.2.9-.2Z"/></symbol>
-  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M9 4a2 2 0 0 0-2 2v1H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3V6a2 2 0 0 0-2-2H9Zm0 2h6v1H9V6Z"/></symbol>
-  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.4h8V18H8v-1.6Z"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 3.5c0 .5 0 1-.1 1.4l2 1.6-2 3.4-2.4-1a7.7 7.7 0 0 1-2.4 1.4L15.7 22h-3.9l-.4-2.6A7.7 7.7 0 0 1 9 18l-2.4 1-2-3.4 2-1.6a8.6 8.6 0 0 1 0-2.8l-2-1.6 2-3.4L9 7.2a7.7 7.7 0 0 1 2.4-1.4L11.8 3h3.9l.4 2.6c.9.3 1.7.8 2.4 1.4l2.4-1 2 3.4-2 1.6c.1.4.1.9.1 1.4Z"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm.1 15.6a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm1.7-5.6c-.7.5-.9.8-.9 1.4v.3h-1.8v-.4c0-1.2.4-1.9 1.4-2.5.7-.5.9-.8.9-1.3 0-.6-.5-1-1.2-1-.8 0-1.3.4-1.4 1.2H8.9c.1-1.7 1.4-2.8 3.3-2.8 1.9 0 3.1 1 3.1 2.5 0 1-.4 1.7-1.5 2.6Z"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h12v2H3v-2Zm0 5h18v2H3v-2Z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v3.5L4 15v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6Zm0 20a2.6 2.6 0 0 0 2.6-2.6H9.4A2.6 2.6 0 0 0 12 22Z"/></symbol>
-  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M15.4 4.6 7 13l8.4 8.4 1.4-1.4L9.8 13l7-7-1.4-1.4Z"/></symbol>
-  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M8.6 4.6 7.2 6l7 7-7 7 1.4 1.4L17 13 8.6 4.6Z"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5 4 15h16L12 5Z"/></symbol>
-  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9Z"/></symbol>
-</svg>
-
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar">
     <div class="sidebar__brand">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16-8-5-8 5Z"/></svg>
-      </span>
+      <span class="brand__mark" aria-hidden="true"><i data-lucide="triangle"></i></span>
       <span class="brand__name truncate">Analisis</span>
+      <button class="icon-btn icon-btn--light sidebar__close" id="btnCerrar" type="button" aria-label="Cerrar menú">
+        <i data-lucide="x"></i>
+      </button>
     </div>
 
     <nav class="sidebar__nav" aria-label="Navegación principal">
-      <a class="nav__item is-active" href="#"><svg class="ico"><use href="#i-home"/></svg><span class="truncate">Resumen</span></a>
-      <a class="nav__item" href="#"><svg class="ico"><use href="#i-users"/></svg><span class="truncate">Usuarios</span></a>
-      <a class="nav__item" href="#"><svg class="ico"><use href="#i-briefcase"/></svg><span class="truncate">Proyectos</span></a>
-      <a class="nav__item" href="#"><svg class="ico"><use href="#i-report"/></svg><span class="truncate">Reportes</span></a>
-      <a class="nav__item" href="#"><svg class="ico"><use href="#i-gear"/></svg><span class="truncate">Configuración</span></a>
-      <a class="nav__item" href="#"><svg class="ico"><use href="#i-help"/></svg><span class="truncate">Ayuda</span></a>
+      <span class="nav__label">General</span>
+      <a class="nav__item is-active" href="#"><i data-lucide="layout-dashboard"></i><span class="truncate">Resumen</span></a>
+      <a class="nav__item" href="#"><i data-lucide="users"></i><span class="truncate">Usuarios</span></a>
+      <a class="nav__item" href="#"><i data-lucide="briefcase"></i><span class="truncate">Proyectos</span></a>
+      <a class="nav__item" href="#"><i data-lucide="file-text"></i><span class="truncate">Reportes</span><span class="nav__pill">3</span></a>
+
+      <span class="nav__label">Cuenta</span>
+      <a class="nav__item" href="#"><i data-lucide="settings"></i><span class="truncate">Configuración</span></a>
+      <a class="nav__item" href="#"><i data-lucide="help-circle"></i><span class="truncate">Ayuda</span></a>
     </nav>
 
     <div class="sidebar__user">
-      <span class="avatar avatar--lg" aria-hidden="true">👌</span>
+      <span class="avatar avatar--lg" aria-hidden="true">JS</span>
       <span class="user__meta">
         <strong class="truncate">Joao Souza</strong>
         <small class="truncate">el admin</small>
       </span>
+      <button class="icon-btn icon-btn--light" type="button" aria-label="Cerrar sesión">
+        <i data-lucide="log-out"></i>
+      </button>
     </div>
   </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <h1 class="topbar__title truncate">Resumen</h1>
+
+      <form class="search" role="search" onsubmit="return false">
+        <i data-lucide="search" class="ico--muted"></i>
+        <input type="search" placeholder="Buscar..." aria-label="Buscar">
+      </form>
+
+      <button class="icon-btn" type="button" aria-label="Notificaciones">
+        <i data-lucide="bell"></i>
+        <span class="badge">2</span>
+      </button>
+      <span class="avatar" aria-hidden="true">JS</span>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Practica de la semana 2</h2>
+        <p>Sidebar con Flexbox, colapsable en pantallas chicas con el botón de menú.</p>
+      </section>
+      <section class="card">
+        <h2>Nota</h2>
+        <p>Abajo de 900px el panel se desliza sobre el contenido y se cierra con la X, el fondo oscuro o la tecla Escape.</p>
+      </section>
+    </main>
+  </div>
 </div>
 
+<script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
 <script src="./script.js"></script>
 </body>
 </html>

@@ -1,32 +1,21 @@
 :root{
-  /* Paleta */
-  --navy-900:#111c44;      /* fondo del sidebar */
-  --navy-800:#1b2559;      /* superficies dentro del sidebar */
-  --violet-600:#5b3ce0;    /* color de marca / estado activo */
+  --navy-900:#111c44;
+  --navy-800:#1b2559;
+  --violet-600:#5b3ce0;
   --violet-500:#7551e9;
-  --violet-100:#ede9fe;
-  --blue-500:#3b82f6;      /* serie "Usuarios" del gráfico */
-  --green-600:#16a34a;     /* variaciones positivas */
-  --amber-100:#fef3c7;
-  --amber-700:#b45309;
-  --green-100:#dcfce7;
-  --green-700:#15803d;
 
-  --bg:#f4f6fb;            /* fondo general de la app */
-  --surface:#ffffff;       /* tarjetas */
-  --line:#e6e9f2;          /* bordes y separadores */
-  --ink-900:#1a2233;       /* texto principal */
-  --ink-600:#5b6478;       /* texto secundario */
-  --ink-400:#8b94a8;       /* texto terciario */
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --line:#e6e9f2;
+  --ink-900:#1a2233;
+  --ink-600:#5b6478;
+  --ink-400:#8b94a8;
 
-  /* Escala tipográfica fluida */
   --fs-xs:clamp(.68rem, .64rem + .18vw, .78rem);
   --fs-sm:clamp(.78rem, .74rem + .2vw, .875rem);
   --fs-md:clamp(.88rem, .84rem + .22vw, 1rem);
   --fs-lg:clamp(1rem, .94rem + .3vw, 1.15rem);
-  --fs-xl:clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem);
 
-  /* Espaciado */
   --gap-xs:.5rem;
   --gap-sm:.75rem;
   --gap:clamp(.85rem, .6rem + .8vw, 1.25rem);
@@ -40,9 +29,6 @@
   --topbar-h:4.25rem;
 }
 
-/* -------------------------------------------------------------
-   2. RESET MÍNIMO
-   ------------------------------------------------------------- */
 *,*::before,*::after{ box-sizing:border-box; }
 html,body{ height:100%; }
 body{
@@ -53,57 +39,36 @@ body{
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,p,ul,figure{ margin:0; }
-ul{ list-style:none; padding:0; }
+h1,h2,p{ margin:0; }
 a{ color:inherit; text-decoration:none; }
 button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
 input{ font:inherit; }
 
-/* El sprite SVG no debe ocupar espacio en el flujo */
-.sprite{ display:none; }
-
-.ico{ width:1.25rem; height:1.25rem; flex:0 0 auto; fill:currentColor; }
-.ico--xs{ width:.75rem; height:.75rem; }
+[data-lucide],.lucide{ width:1.2rem; height:1.2rem; flex:0 0 auto; }
 .ico--muted{ color:var(--ink-400); }
 
-/* Accesibilidad: foco visible en toda la interfaz */
-a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
+a:focus-visible, button:focus-visible, input:focus-visible{
   outline:2px solid var(--violet-600);
   outline-offset:2px;
   border-radius:.35rem;
 }
 
-/* -------------------------------------------------------------
-   3. EDGE CASE 1 — TRUNCAMIENTO CON ELLIPSIS
-   La clave en Flexbox es `min-width:0`: por defecto un flex item
-   tiene min-width:auto y se niega a encogerse por debajo de su
-   contenido, lo que rompe el ellipsis y desborda el layout.
-   ------------------------------------------------------------- */
 .truncate{
-  min-width:0;              /* permite que flex-shrink actúe de verdad */
+  min-width:0;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-/* Cualquier contenedor flex que aloje texto truncable también
-   necesita poder encogerse por debajo de su contenido. */
-.kpi__body,.user__meta,.card__head,.rank__row,.mini,.product,.table__row{ min-width:0; }
+.user__meta,.sidebar__brand,.card{ min-width:0; }
 
-/* -------------------------------------------------------------
-   4. ESQUELETO — NIVEL 1 DE ANIDAMIENTO
-   .app (fila) → .sidebar + .main
-   ------------------------------------------------------------- */
 .app{
   display:flex;
   flex-direction:row;
   min-height:100vh;
-  /* Se usa gap:0 aquí porque el sidebar define su propio borde */
 }
 
-/* ---------- SIDEBAR — NIVEL 2 (columna) ---------- */
 .sidebar{
-  /* flex-grow | flex-shrink | flex-basis */
-  flex:0 0 var(--sidebar-w);   /* no crece, no se encoge, base fija */
+  flex:0 0 var(--sidebar-w);
   display:flex;
   flex-direction:column;
   gap:var(--gap);
@@ -120,11 +85,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   display:flex;
   align-items:center;
   gap:.6rem;
-  padding:.35rem .5rem 0;
+  padding:.35rem .35rem 0 .5rem;
   flex:0 0 auto;
 }
 .brand__mark{
-  /* EDGE CASE 2: centrado perfecto del logo, sin importar su tamaño */
   display:flex;
   align-items:center;
   justify-content:center;
@@ -133,26 +97,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   border-radius:.6rem;
   background:linear-gradient(135deg, var(--violet-500), #a78bfa);
 }
-.brand__mark svg{ width:1.15rem; height:1.15rem; fill:#fff; }
-.brand__name{ font-weight:800; font-size:var(--fs-lg); letter-spacing:-.01em; }
+.brand__mark .lucide{ width:1.1rem; height:1.1rem; }
+.brand__name{
+  flex:1 1 0;
+  font-weight:800;
+  font-size:var(--fs-lg);
+  letter-spacing:-.01em;
+}
+.sidebar__close{ display:none; }
 
-/* NIVEL 3: la navegación es un contenedor flex en columna.
-   flex:1 1 auto hace que absorba el espacio sobrante y empuje
-   la tarjeta de usuario al fondo. */
 .sidebar__nav{
   display:flex;
   flex-direction:column;
   flex:1 1 auto;
-  row-gap:.3rem;              /* row-gap explícito */
-  align-content:flex-start;   /* relevante cuando la nav envuelve */
+  row-gap:.25rem;
+  align-content:flex-start;
   overflow-y:auto;
 }
+.nav__label{
+  padding:.7rem .8rem .35rem;
+  font-size:var(--fs-xs);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#7d88b0;
+}
+.nav__label:first-child{ padding-top:0; }
 
-/* NIVEL 4: cada ítem es a su vez un flex row (icono + etiqueta) */
 .nav__item{
   display:flex;
   align-items:center;
-  column-gap:.7rem;           /* column-gap explícito */
+  column-gap:.7rem;
   padding:.7rem .8rem;
   border-radius:var(--radius-sm);
   color:#b7c0dd;
@@ -162,6 +137,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 .nav__item:hover{ background:var(--navy-800); color:#fff; }
 .nav__item.is-active{ background:var(--violet-600); color:#fff; }
+.nav__item span:not(.nav__pill){ flex:1 1 0; }
+.nav__pill{
+  display:flex; align-items:center; justify-content:center;
+  flex:0 0 auto;
+  min-width:1.3rem; height:1.3rem;
+  padding:0 .35rem;
+  font-size:.68rem;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+}
 
 .sidebar__user{
   display:flex;
@@ -174,20 +160,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .user__meta{
   display:flex;
   flex-direction:column;
-  flex:1 1 0;                 /* crece, se encoge, base 0 → habilita el ellipsis */
+  flex:1 1 0;
 }
 .user__meta strong{ font-size:var(--fs-sm); }
 .user__meta small{ font-size:var(--fs-xs); color:#98a2c4; }
 
-/* ---------- COLUMNA PRINCIPAL — NIVEL 2 ---------- */
+.scrim{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(17,28,68,.5);
+  z-index:25;
+}
+
 .main{
-  flex:1 1 0;                 /* ocupa todo el ancho restante */
-  min-width:0;                /* imprescindible para que nada desborde */
+  flex:1 1 0;
+  min-width:0;
   display:flex;
   flex-direction:column;
 }
 
-/* ---------- TOPBAR — NIVEL 3 (fila) ---------- */
 .topbar{
   display:flex;
   align-items:center;
@@ -202,13 +194,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   font-size:var(--fs-lg);
   font-weight:700;
   flex:0 1 auto;
-  margin-right:auto;          /* empuja el resto hacia la derecha */
+  margin-right:auto;
 }
 .search{
   display:flex;
   align-items:center;
   gap:.5rem;
-  flex:0 1 22rem;             /* base 22rem pero puede encogerse */
+  flex:0 1 22rem;
   min-width:0;
   padding:.55rem .8rem;
   background:#f7f8fc;
@@ -221,7 +213,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   border:0; background:transparent; outline:none;
   font-size:var(--fs-sm);
 }
-.search__go{ flex:0 0 auto; }
 
 .icon-btn{
   display:flex; align-items:center; justify-content:center;
@@ -232,18 +223,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   position:relative;
 }
 .icon-btn:hover{ background:#f2f4fa; }
-#btnMenu{ display:none; }        /* solo visible en tablet/móvil */
+.icon-btn--light{ color:#b7c0dd; }
+.icon-btn--light:hover{ background:var(--navy-800); color:#fff; }
+#btnMenu{ display:none; }
 
 .badge{
   position:absolute; top:.2rem; right:.2rem;
-  display:flex; align-items:center; justify-content:center;  /* centrado perfecto */
+  display:flex; align-items:center; justify-content:center;
   min-width:1.05rem; height:1.05rem;
   padding:0 .2rem;
   font-size:.62rem; font-weight:700; color:#fff;
   background:#ef4444; border-radius:999px;
 }
 .avatar{
-  display:flex; align-items:center; justify-content:center;   /* centrado perfecto */
+  display:flex; align-items:center; justify-content:center;
   flex:0 0 auto;
   width:2.4rem; height:2.4rem;
   border-radius:50%;
@@ -252,11 +245,41 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 .avatar--lg{ width:2.5rem; height:2.5rem; background:#3a4577; }
 
-/* ---------- CONTENIDO — NIVEL 3 (columna) ---------- */
 .content{
   display:flex;
   flex-direction:column;
   flex:1 1 auto;
   gap:var(--gap);
   padding:var(--gap);
+}
+.card{
+  padding:var(--pad-card);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card h2{ font-size:var(--fs-lg); margin-bottom:.35rem; }
+.card p{ font-size:var(--fs-sm); color:var(--ink-600); }
+
+@media (max-width:900px){
+  .sidebar{
+    position:fixed;
+    top:0; left:0; bottom:0;
+    width:min(17rem, 82vw);
+    flex:0 0 auto;
+    transform:translateX(-100%);
+    transition:transform .25s ease;
+    box-shadow:0 0 30px rgba(17,28,68,.35);
+  }
+  .app.is-open .sidebar{ transform:translateX(0); }
+  .app.is-open .scrim{ display:block; }
+  .sidebar__close{ display:flex; }
+  #btnMenu{ display:flex; }
+  .search{ flex:0 1 14rem; }
+}
+
+@media (max-width:560px){
+  .search{ display:none; }
+  .topbar{ gap:var(--gap-xs); }
 }
