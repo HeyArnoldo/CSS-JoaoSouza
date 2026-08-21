@@ -1,5 +1,3 @@
-lucide.createIcons();
-
 const app = document.getElementById('app');
 const sidebar = document.getElementById('sidebar');
 const btnMenu = document.getElementById('btnMenu');
@@ -35,3 +33,5 @@ document.querySelectorAll('.nav__item').forEach((item) => {
     if (movil.matches) alternarMenu(false);
   });
 });
+
+lucide.createIcons();

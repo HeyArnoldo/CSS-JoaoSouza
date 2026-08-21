@@ -104,7 +104,7 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   font-size:var(--fs-lg);
   letter-spacing:-.01em;
 }
-.sidebar__close{ display:none; }
+.icon-btn.sidebar__close{ display:none; }
 
 .sidebar__nav{
   display:flex;
@@ -274,7 +274,7 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   }
   .app.is-open .sidebar{ transform:translateX(0); }
   .app.is-open .scrim{ display:block; }
-  .sidebar__close{ display:flex; }
+  .icon-btn.sidebar__close{ display:flex; }
   #btnMenu{ display:flex; }
   .search{ flex:0 1 14rem; }
 }
